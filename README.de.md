@@ -1,8 +1,10 @@
 # sconfig
 
 Werkzeuge zum Laden und Pflegen von Konfigurationsdateien mit sicherer
-Passwortbehandlung. Verfügbar in **Go** (JSON-Konfigurationsdateien) und
-**PHP** (.env-Dateien).
+Passwortbehandlung. Verfügbar in **Go** (JSON-Konfigurationsdateien), **PHP**
+(.env-Dateien) und **Python** (.env- und INI-Dateien). Alle Varianten nutzen
+dasselbe Format für verschlüsselte Werte (v3), abgesichert durch gemeinsame
+Testvektoren (`testdata/vectors.json`).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/janmz/sconfig/v3.svg)](https://pkg.go.dev/github.com/janmz/sconfig/v3)
 [![Go Report Card](https://goreportcard.com/badge/github.com/janmz/sconfig)](https://goreportcard.com/report/github.com/janmz/sconfig)
@@ -17,6 +19,14 @@ Passwortbehandlung. Verfügbar in **Go** (JSON-Konfigurationsdateien) und
 ```bash
 go get github.com/janmz/sconfig/v3
 ```
+
+### Python
+
+```bash
+uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.0#subdirectory=python"
+```
+
+Benutzung siehe [python/README.md](python/README.md) (Englisch).
 
 ### PHP
 
@@ -104,6 +114,16 @@ Composer `^3.0`), führt aber das Schlüsselformat v3 ein:
   [Vor- und Nachteile der v3-Quellen](#vor--und-nachteile-der-v3-quellen).
 - Go: `DebugHardwareID` akzeptiert einen optionalen Config-Pfad (für
   `fsid`).
+
+## Python-Variante
+
+Lädt `.env`-Dateien (gleiches Format und gleiche Passwortpaare wie die
+PHP-Variante, Dateien sind austauschbar) und INI-Dateien (Dialekt von
+`configparser`, Passwortpaare je Abschnitt `password`/`secure_password` und
+`<name>_password`/`<name>_secure_password`). Formatierung und Kommentare
+bleiben beim Schreiben erhalten. Alt-Werte von vor 3.0.0 werden nicht
+unterstützt (einmal mit Go oder PHP migrieren). Details:
+[python/README.md](python/README.md).
 
 ## Go-Variante
 

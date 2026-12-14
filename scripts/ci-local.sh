@@ -53,4 +53,19 @@ if [ -f php/composer.json ]; then
 	)
 fi
 
+if [ -f python/pyproject.toml ]; then
+	require_command uv
+	(
+		cd python
+		echo "==> uv sync (python/)"
+		uv sync --locked
+		echo "==> pip-audit (python/)"
+		uv run pip-audit --skip-editable
+		echo "==> ruff (python/)"
+		uv run ruff check src tests
+		echo "==> pytest (python/)"
+		uv run pytest -q
+	)
+fi
+
 echo "All local CI checks passed."

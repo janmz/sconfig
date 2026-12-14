@@ -65,4 +65,25 @@ if (Test-Path "php/composer.json") {
     }
 }
 
+if (Test-Path "python/pyproject.toml") {
+    Require-Command uv
+    Push-Location python
+    try {
+        Write-Host "==> uv sync (python/)"
+        uv sync --locked
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Host "==> pip-audit (python/)"
+        uv run pip-audit --skip-editable
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Host "==> ruff (python/)"
+        uv run ruff check src tests
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Host "==> pytest (python/)"
+        uv run pytest -q
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    } finally {
+        Pop-Location
+    }
+}
+
 Write-Host "All local CI checks passed."

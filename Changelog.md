@@ -2,6 +2,70 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.2.0.71] - 2026-12-14 14:41:05
+
+### Security
+
+Umsetzung des Sicherheitsaudits der Python-Variante (SA-27 bis SA-34):
+
+- **Python, Windows:** Neue Config- und Schlüsseldateien erhalten wie in Go
+  eine geschützte ACL nur für Eigentümer, SYSTEM und Administratoren
+  (`restrict_new_file`); vorher erbten sie die Rechte des Ordners (z. B.
+  „Authentifizierte Benutzer: Ändern“). Die Schlüsseldatei wird geschützt,
+  bevor der Schlüssel hineingeschrieben wird.
+- **Python, INI:** Das AAD eines INI-Passworts enthält Abschnitt und Namen
+  unverändert (`sconfig-ini:` + Abschnitt + NUL + Präfix). Vorher wurden
+  `[db] password`, `[DB] password`, `[d] b_password` und `[d_b] password`
+  auf dasselbe Feld abgebildet, sodass verschlüsselte Werte zwischen ihnen
+  verschoben werden konnten. INI-Werte aus Vorabständen von 3.2.0 müssen neu
+  eingegeben werden. Neue Testvektoren `ini_values` in
+  `testdata/vectors.json`.
+- **Python, INI:** Steuerzeichen (auch NEL, U+2028/U+2029) in Abschnitts-
+  und Optionsnamen werden beim Lesen und bei `set()` abgewiesen; vorher
+  machte ein Zeilenumbruch im Namen die Datei unlesbar.
+- **Python, INI:** Optionszeilen werden linear statt per Regex mit
+  quadratischer Laufzeit zerlegt (1-MiB-Zeile: vorher Stunden).
+- **Python, Befehle:** Ausgabe wird schon beim Lesen auf 1 MiB begrenzt,
+  nach Timeout höchstens 2 s auf das Prozessende gewartet (wie Go
+  `WaitDelay`); System32 über `GetSystemDirectoryW` statt `SystemRoot`.
+- **Go und Python, Windows:** Schlägt `ReplaceFileW` fehl, erhält die per
+  Umbenennen ersetzte Datei die geschützte ACL, und es gibt eine Warnung
+  (`config.warn_replace_fallback`); vorher ging die ACL stillschweigend
+  verloren.
+- **CI:** `persist-credentials: false` bei allen Checkouts; Python-Job
+  zusätzlich mit Python 3.10 (Minimum) und 3.14; `__pycache__/` und `*.pyc`
+  in `.gitignore`. Go 1.27.5 (GO-2026-7038 in 1.27.4).
+
+## [3.2.0.70] - 2026-12-14 14:07:25
+
+### Added
+
+- **Python-Variante** (`python/`, Paket `sconfig`, Python ≥ 3.10, einzige
+  Abhängigkeit `cryptography`): lädt `.env`-Dateien (gleiches Format und
+  gleiche Passwortpaare wie PHP, Dateien austauschbar) und INI-Dateien
+  (Dialekt von `configparser`, Passwortpaare `password`/`secure_password`
+  und `<name>_password`/`<name>_secure_password` je Abschnitt, Wert an
+  Abschnitt und Namen gebunden). Formaterhaltendes, atomares Schreiben
+  (Windows: `ReplaceFileW` behält ACL), Pfadprüfung wie Go/PHP (Symlinks und
+  Junctions aufgelöst), Schlüsseldatei, Optionen wie in Go/PHP. Schlüssel
+  v3/v2 bitgleich zu Go/PHP; v1-Altwerte werden nicht unterstützt (Meldung
+  `config.legacy_unsupported`). Installation per `uv add` aus dem
+  Git-Repository (siehe `python/README.md`).
+- **Gemeinsame Testvektoren** `testdata/vectors.json` (Schlüssel, von Go,
+  PHP und Python geschriebene Werte, Normalisierung). Neue Tests
+  `TestSharedVectorsFile` (Go) und `testSharedVectorsFile` (PHP) prüfen sie;
+  die bisherigen Known-Answer-Tests bleiben unverändert.
+- **CI:** Job `python` (Ubuntu, Windows, macOS: `uv sync --locked`,
+  `pip-audit`, `ruff`, `pytest`); `scripts/ci-local.ps1`/`.sh` ergänzt.
+- **i18n:** Schlüssel `config.legacy_unsupported` und `config.ini_syntax`
+  (en/de, auch in `php/locales`).
+
+### Verified
+
+- Auf einem echten Windows-Rechner (Quellen `fsid`, `hostname`,
+  `machineguid`, `machtype`, `smbiosuuid`) entschlüsselt Python von Go und
+  PHP geschriebene Werte und PHP von Python geschriebene.
+
 ## [3.1.1.69] - 2026-11-24 11:18:12
 
 - Fix: Raised php version to >=8.2 to fix ci workflow

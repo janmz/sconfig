@@ -94,6 +94,32 @@ class EnvLoaderV3Test extends TestCase
         );
     }
 
+    /**
+     * Vectors in testdata/vectors.json, shared with the Go and Python tests
+     * (values written by all implementations).
+     */
+    public function testSharedVectorsFile(): void
+    {
+        $file = dirname(__DIR__, 2) . '/testdata/vectors.json';
+        $vectors = json_decode((string) file_get_contents($file), true);
+        self::assertIsArray($vectors);
+        foreach ($vectors['v3_keys'] as $case) {
+            self::assertSame($case['key'], bin2hex(MachineIdentity::deriveKeyV3($case['sources'])));
+        }
+        foreach ($vectors['values'] as $case) {
+            self::assertSame($case['plaintext'], Crypto::decrypt($case['value'], $case['field']), $case['field']);
+        }
+        foreach ($vectors['normalize_hostname'] as [$in, $want]) {
+            self::assertSame($want, MachineIdentity::normalizeHostname($in), $in);
+        }
+        foreach ($vectors['normalize_machtype'] as [$in, $want]) {
+            self::assertSame($want, MachineIdentity::normalizeMachType($in), $in);
+        }
+        foreach ($vectors['normalize_fsid'] as [$in, $want]) {
+            self::assertSame($want, MachineIdentity::normalizeFsid($in), $in);
+        }
+    }
+
     public function testDecryptsGoV3Value(): void
     {
         self::assertSame('shared-secret', Crypto::decrypt(self::GO_V3_VALUE, 'shared'));

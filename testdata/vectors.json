@@ -1,0 +1,70 @@
+{
+  "_comment": "Shared known-answer vectors of all sconfig implementations (Go, PHP, Python). They must never change, otherwise existing values become unreadable.",
+  "v3_keys": [
+    {
+      "sources": {
+        "fsid": "68ed38fecd67cf6",
+        "hostname": "build-01.example.com",
+        "machineguid": "1b4e28ba-2fa1-11d2-883f-0016d3cca427",
+        "machtype": "amd64",
+        "smbiosuuid": "4c4c4544-0042-3510-8051-b2c04f4a3732"
+      },
+      "key": "242105607bde99e45b89b953c3306952ad59ceba37219e87a44454bfacc97673"
+    },
+    {
+      "sources": { "override": "12345" },
+      "key": "4b4610f288c50c5ff7ad1c006b276ecab575313dc7577d32d4f87fff1bcebf89"
+    }
+  ],
+  "values": [
+    {
+      "override": "12345",
+      "field": "shared",
+      "plaintext": "shared-secret",
+      "value": "v3:override:Fw37IF2vJefENHXxr+lHOvMi9ORfmR0Ju8QpGM4D0xuFEzVkZghTGQw="
+    },
+    {
+      "override": "12345",
+      "field": "Database",
+      "plaintext": "v2-secret",
+      "value": "v2:override:cYuA/Ekli4qbh33oldf91p83HqsNJTolW+rBI2FT2b1JsCfoyw=="
+    },
+    {
+      "_comment": "written by the PHP implementation (field PHP_SHARED)",
+      "override": "12345",
+      "field": "PhpShared",
+      "plaintext": "php-secret",
+      "value": "v3:override:IUR7pS5HB9pPeEd0uek9iSUFiNlVwIAgU5ypgPsYpv57U2NoDLU="
+    },
+    {
+      "_comment": "written by the Python implementation (field PY_SHARED)",
+      "override": "12345",
+      "field": "py_shared",
+      "plaintext": "python-secret",
+      "value": "v3:override:AwbnMn9eS0/Z0ST3tIs0ZoHzViIQfBrMwCcqrikKYmhNQXvhX2Oig58="
+    }
+  ],
+  "normalize_hostname": [
+    [" Build-01.Example.COM\r\n", "build-01.example.com"],
+    ["NOAH", "noah"],
+    ["localhost", ""],
+    ["LocalHost.LocalDomain", ""],
+    ["bad name", ""],
+    ["müller", ""],
+    ["", ""]
+  ],
+  "normalize_machtype": [
+    ["x86_64\n", "amd64"], ["AMD64", "amd64"], ["aarch64", "arm64"], ["ARM64", "arm64"],
+    ["i686", "386"], ["x86", "386"], ["armv7l", "arm"], ["riscv64", "riscv64"],
+    ["ppc64le", "ppc64le"], ["unknown", ""], ["bad value", ""], ["", ""]
+  ],
+  "normalize_fsid": [
+    ["68ed38fecd67cf6\n", "68ed38fecd67cf6"], ["00EA5DC109", "ea5dc109"],
+    ["0", ""], ["", ""], ["xyz", ""], ["12345678901234567", ""]
+  ],
+  "_ini_comment": "Python INI values: AAD = \"sconfig-ini:\" + section + NUL + option prefix (unnormalized), see python/src/sconfig/_crypto.py ini_aad",
+  "ini_values": [
+    {"override": "12345", "section": "strava", "prefix": "", "plaintext": "ini-secret", "value": "v3:override:xRA8NEJfKXQKyjf53nAWDMulO0Qu2srPixRqQIrXVpAYDfqpqZw="},
+    {"override": "12345", "section": "email", "prefix": "sender", "plaintext": "ini-sender-secret", "value": "v3:override:NALKgy/FENz+hI0TioPLmlJbAg+gu3e2I25n2tsgp7FUzc/Uyye08gP4fh6x"}
+  ]
+}

@@ -39,5 +39,8 @@
   "config.warn_permissions": "config file %s is readable by other users (permissions %v); restrict it to the owner (chmod 600)",
   "config.warn_docroot": "the .env file %s lies inside the web document root; move it outside or block access to it",
   "config.invalid_key": "invalid variable name \"%s\" (allowed: letters, digits, _ and ., not starting with a digit)",
-  "config.invalid_value": "invalid value for \"%s\": control characters such as line breaks are not allowed and the length is limited to %d characters"
+  "config.invalid_value": "invalid value for \"%s\": control characters such as line breaks are not allowed and the length is limited to %d characters",
+  "config.legacy_unsupported": "legacy encrypted value (before version 3.0.0) is not supported by the Python variant; load the file once with the Go or PHP variant (migration to v3) or enter the password again in plaintext",
+  "config.ini_syntax": "invalid INI file %s, line %d: %s",
+  "config.warn_replace_fallback": "config file %s could not be replaced in place (ReplaceFileW failed); it was renamed instead and now allows access only for the owner, SYSTEM and administrators"
 }

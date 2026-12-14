@@ -28,3 +28,7 @@ codereview.md
 # Tool caches
 .php-cs-fixer.cache
 php/.php-cs-fixer.cache
+
+# Python
+__pycache__/
+*.pyc

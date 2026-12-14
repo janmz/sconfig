@@ -369,3 +369,62 @@ func TestMaskIdentityValue(ts *testing.T) {
 		ts.Error("mask must be deterministic and distinguish values")
 	}
 }
+
+// TestSharedVectorsFile checks the vectors in testdata/vectors.json, which are
+// shared with the PHP and Python tests (values written by all implementations).
+func TestSharedVectorsFile(ts *testing.T) {
+	data, err := os.ReadFile(filepath.Join("testdata", "vectors.json"))
+	if err != nil {
+		ts.Fatal(err)
+	}
+	var vectors struct {
+		V3Keys []struct {
+			Sources map[string]string `json:"sources"`
+			Key     string            `json:"key"`
+		} `json:"v3_keys"`
+		Values []struct {
+			Field     string `json:"field"`
+			Plaintext string `json:"plaintext"`
+			Value     string `json:"value"`
+		} `json:"values"`
+		Hostname [][2]string `json:"normalize_hostname"`
+		MachType [][2]string `json:"normalize_machtype"`
+		FSID     [][2]string `json:"normalize_fsid"`
+	}
+	if err := json.Unmarshal(data, &vectors); err != nil {
+		ts.Fatal(err)
+	}
+	if len(vectors.V3Keys) == 0 || vectors.V3Keys[0].Key != katV3Key {
+		ts.Fatal("testdata/vectors.json and katV3Key differ")
+	}
+	for _, v := range vectors.V3Keys {
+		key, err := deriveKeyV3(v.Sources)
+		if err != nil || hex.EncodeToString(key) != v.Key {
+			ts.Errorf("v3 key for %v: got %x, %v", v.Sources, key, err)
+		}
+	}
+	ResetForTest()
+	defer ResetForTest()
+	config_init(override12345, false)
+	for _, v := range vectors.Values {
+		plain, err := decrypt(v.Value, v.Field)
+		if err != nil || plain != v.Plaintext {
+			ts.Errorf("value of field %s: got %q, %v", v.Field, plain, err)
+		}
+	}
+	for _, c := range vectors.Hostname {
+		if got := normalizeHostname(c[0]); got != c[1] {
+			ts.Errorf("normalizeHostname(%q) = %q, want %q", c[0], got, c[1])
+		}
+	}
+	for _, c := range vectors.MachType {
+		if got := normalizeMachType(c[0]); got != c[1] {
+			ts.Errorf("normalizeMachType(%q) = %q, want %q", c[0], got, c[1])
+		}
+	}
+	for _, c := range vectors.FSID {
+		if got := normalizeFSID(c[0]); got != c[1] {
+			ts.Errorf("normalizeFSID(%q) = %q, want %q", c[0], got, c[1])
+		}
+	}
+}

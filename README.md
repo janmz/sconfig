@@ -1,7 +1,9 @@
 # sconfig
 
 Utilities for loading and maintaining configuration files with secure password
-handling. Available in **Go** (JSON config files) and **PHP** (.env files).
+handling. Available in **Go** (JSON config files), **PHP** (.env files) and
+**Python** (.env and INI files). All variants use the same encrypted value
+format (v3), verified by shared test vectors (`testdata/vectors.json`).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/janmz/sconfig/v3.svg)](https://pkg.go.dev/github.com/janmz/sconfig/v3)
 [![Go Report Card](https://goreportcard.com/badge/github.com/janmz/sconfig)](https://goreportcard.com/report/github.com/janmz/sconfig)
@@ -16,6 +18,14 @@ handling. Available in **Go** (JSON config files) and **PHP** (.env files).
 ```bash
 go get github.com/janmz/sconfig/v3
 ```
+
+### Python
+
+```bash
+uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.0#subdirectory=python"
+```
+
+See [python/README.md](python/README.md) for usage.
 
 ### PHP
 
@@ -102,6 +112,15 @@ Composer `^3.0`) but introduces the key format v3:
   drive makes them unreadable, see
   [Pros and cons of the v3 sources](#pros-and-cons-of-the-v3-sources).
 - Go: `DebugHardwareID` accepts an optional config path (for `fsid`).
+
+## Python Version
+
+Loads `.env` files (same format and password pairs as the PHP variant, files
+are interchangeable) and INI files (`configparser` dialect, password pairs
+`password`/`secure_password` and `<name>_password`/`<name>_secure_password`
+per section). Formatting and comments are preserved when files are written.
+Legacy values from before 3.0.0 are not supported (migrate them once with Go
+or PHP). Details: [python/README.md](python/README.md).
 
 ## Go Version
 

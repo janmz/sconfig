@@ -27,7 +27,9 @@ var (
 
 // replaceFile replaces target with tmp. ReplaceFileW keeps the security
 // descriptor, attributes and creation time of the target; if it fails (e.g.
-// on file systems without support), os.Rename is used.
+// on file systems without support), os.Rename is used. The rename would drop
+// the ACL of the existing file, so the new file then gets the restrictive
+// owner-only ACL and the user is warned.
 func replaceFile(tmp, target string) error {
 	targetPtr, err := syscall.UTF16PtrFromString(target)
 	if err != nil {
@@ -42,6 +44,10 @@ func replaceFile(tmp, target string) error {
 	if r != 0 {
 		return nil
 	}
+	if err := restrictNewFile(tmp); err != nil {
+		return err
+	}
+	warn(t("config.warn_replace_fallback", target))
 	return os.Rename(tmp, target)
 }
 

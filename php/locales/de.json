@@ -39,5 +39,8 @@
   "config.warn_permissions": "Die Config-Datei %s ist für andere Benutzer lesbar (Rechte %v); bitte auf den Eigentümer beschränken (chmod 600)",
   "config.warn_docroot": "Die .env-Datei %s liegt im Dokumentverzeichnis des Webservers; bitte außerhalb ablegen oder den Zugriff sperren",
   "config.invalid_key": "Ungültiger Variablenname \"%s\" (erlaubt: Buchstaben, Ziffern, _ und ., nicht mit einer Ziffer beginnend)",
-  "config.invalid_value": "Ungültiger Wert für \"%s\": Steuerzeichen wie Zeilenumbrüche sind nicht erlaubt und die Länge ist auf %d Zeichen begrenzt"
+  "config.invalid_value": "Ungültiger Wert für \"%s\": Steuerzeichen wie Zeilenumbrüche sind nicht erlaubt und die Länge ist auf %d Zeichen begrenzt",
+  "config.legacy_unsupported": "Alt-Verschlüsselung (vor Version 3.0.0) wird von der Python-Variante nicht unterstützt; die Datei einmal mit der Go- oder PHP-Variante laden (Migration auf v3) oder das Passwort neu im Klartext eintragen",
+  "config.ini_syntax": "Ungültige INI-Datei %s, Zeile %d: %s",
+  "config.warn_replace_fallback": "Die Config-Datei %s konnte nicht direkt ersetzt werden (ReplaceFileW fehlgeschlagen); sie wurde stattdessen umbenannt und erlaubt jetzt nur noch Zugriff für Eigentümer, SYSTEM und Administratoren"
 }
