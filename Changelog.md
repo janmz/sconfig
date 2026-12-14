@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.2.1.75] - 2026-12-14 15:51:25
+
+### Fixed
+
+- **Python-Tests:** `test_collect_v3_real_machine` scheiterte auf frisch
+  gestarteten Windows-Runnern, weil der erste PowerShell/CIM-Start länger als
+  das 30-s-Limit dauerte. Der Test wärmt PowerShell jetzt mit längerem Limit
+  vor; der eigentliche Aufruf läuft weiter mit dem normalen Limit.
+
 ## [3.2.1.74] - 2026-12-14 15:43:46
 
 ### Changed

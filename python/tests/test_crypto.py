@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 import sconfig
-from sconfig import _crypto, _identity
+from sconfig import _command, _crypto, _identity
 from sconfig.errors import ConfigError, InvalidCiphertextError
 
 from .conftest import REPO_ROOT
@@ -109,6 +109,16 @@ def test_legacy_value_is_reported() -> None:
 
 
 def test_collect_v3_real_machine(isolated: Path) -> None:
+    if sys.platform == "win32":
+        # A fresh CI runner needs more than the 30 s limit for the first PowerShell/CIM
+        # start; warm it up with a longer limit so that the real call below is timed
+        # under normal conditions (the limit itself stays tested).
+        _command.run(
+            [_command.windows_system_dir() + "\\WindowsPowerShell\\v1.0\\powershell.exe",
+             "-NoProfile", "-NonInteractive", "-Command",
+             "(Get-CimInstance -ClassName Win32_ComputerSystemProduct).UUID"],
+            timeout=300.0,
+        )
     sources = _identity.collect_v3()
     for name, value in sources.items():
         assert re.fullmatch(r"[a-z0-9]{1,32}", name)
