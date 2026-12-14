@@ -14,6 +14,23 @@ from sconfig import _crypto, _fileio, _identity
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def _gha_escape(text: str) -> str:
+    """Escape data for a GitHub Actions workflow command."""
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def pytest_terminal_summary(terminalreporter) -> None:  # noqa: ANN001 (pytest API)
+    """In GitHub Actions report failed tests as annotations (readable without
+    downloading the job log)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    for report in terminalreporter.stats.get("failed", []) + terminalreporter.stats.get("error", []):
+        text = str(getattr(report, "longrepr", ""))[-3000:]
+        nodeid = getattr(report, "nodeid", "pytest")
+        title = _gha_escape(nodeid).replace(":", "%3A").replace(",", "%2C")  # property value
+        terminalreporter.write_line(f"::error title={title}::{_gha_escape(text)}")
+
+
 @pytest.fixture(scope="session")
 def vectors() -> dict:
     return json.loads((REPO_ROOT / "testdata" / "vectors.json").read_text(encoding="utf-8"))

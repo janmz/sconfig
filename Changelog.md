@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.2.1.74] - 2026-12-14 15:43:46
+
+### Changed
+
+- **Python-Tests:** In GitHub Actions werden fehlgeschlagene Tests
+  zusätzlich als Annotation ausgegeben (`conftest.py`), damit die Ursache
+  ohne Herunterladen des Job-Logs sichtbar ist.
+
 ## [3.2.1.73] - 2026-12-14 15:08:42
 
 ### Fixed
