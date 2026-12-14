@@ -46,6 +46,9 @@ def test_env_v2_is_migrated_silently(isolated: Path, vectors: dict, warnings_lis
     path.write_text(
         f'DATABASE_PASSWORD="{MARKER}"\nDATABASE_SECURE_PASSWORD={v2["value"]}\n', encoding="utf-8"
     )
+    # owner-only as recommended; otherwise (umask 022 on Linux/macOS) the
+    # correct permission warning would be the only warning here
+    os.chmod(path, 0o600)
     cfg = sconfig.load_env(str(path))
     assert cfg.get("DATABASE_PASSWORD") == "v2-secret"
     assert "DATABASE_SECURE_PASSWORD=v3:override:" in path.read_text(encoding="utf-8")

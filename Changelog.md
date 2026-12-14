@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.2.1.73] - 2026-12-14 15:08:42
+
+### Fixed
+
+- **Python-Tests:** `test_env_v2_is_migrated_silently` scheiterte unter
+  Linux/macOS, weil die Testdatei mit 0644 angelegt wurde und die (korrekte)
+  Rechte-Warnung erschien; der Test setzt jetzt 0600. In einem
+  Linux-Container mit Python 3.11 und 3.14 geprüft. Keine Änderung am Paket.
+
 ## [3.2.1.72] - 2026-12-14 14:47:47
 
 ### Changed
