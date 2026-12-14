@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: ${{ matrix.go }}
+          # the runner's preinstalled 1.27.x may lag behind security releases
+          check-latest: true
 
       - name: Determine Go module cache path
         id: go-cache
@@ -105,7 +107,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         # minimum of requires-python and the newest release known to uv
-        python: [ '3.10', '3.14' ]
+        python: [ '3.11', '3.14' ]
     env:
       UV_PYTHON: ${{ matrix.python }}
     defaults:

@@ -21,7 +21,7 @@ from ._warnings import set_warning_handler
 from .config import EnvConfig, IniConfig, _api_lock, load_env, load_ini, password_marker
 from .errors import CommandTimeoutError, ConfigError, InvalidCiphertextError
 
-__version__ = "3.2.0"
+__version__ = "3.2.1"
 
 __all__ = [
     "CommandTimeoutError",

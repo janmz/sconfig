@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.2.1.72] - 2026-12-14 14:47:47
+
+### Changed
+
+- **Python-Variante:** Mindestversion jetzt Python 3.11
+  (`requires-python >=3.11`, ruff `py311`); Python 3.10 ist seit Oktober 2026 ohne
+  Sicherheitsupdates, und für 3.10 gibt es von Dev-Abhängigkeiten (z. B.
+  `filelock`, CVE-2026-144334 u. a.) keine korrigierten Versionen mehr.
+  CI-Matrix 3.11 und 3.14, `pip-audit` weiterhin für jede Version.
+
+### Fixed
+
+- **CI:** `setup-go` mit `check-latest: true`, damit `1.27.x` die aktuelle
+  Patch-Version (1.27.5) verwendet; der vorinstallierte Go 1.27.4 des Runners
+  ließ `govulncheck` an GO-2026-7038 scheitern.
+
 ## [3.2.0.71] - 2026-12-14 14:41:05
 
 ### Security

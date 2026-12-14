@@ -22,7 +22,7 @@ go get github.com/janmz/sconfig/v3
 ### Python
 
 ```bash
-uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.0#subdirectory=python"
+uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.1#subdirectory=python"
 ```
 
 See [python/README.md](python/README.md) for usage.

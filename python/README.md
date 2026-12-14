@@ -11,17 +11,17 @@ to be stored or entered.
 
 ## Installation
 
-Requires Python 3.10 or newer. Install from the Git repository (subdirectory
+Requires Python 3.11 or newer. Install from the Git repository (subdirectory
 `python`), e.g. with uv:
 
 ```bash
-uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.0#subdirectory=python"
+uv add "sconfig @ git+https://github.com/janmz/sconfig@v3.2.1#subdirectory=python"
 ```
 
 or with pip:
 
 ```bash
-pip install "sconfig @ git+https://github.com/janmz/sconfig@v3.2.0#subdirectory=python"
+pip install "sconfig @ git+https://github.com/janmz/sconfig@v3.2.1#subdirectory=python"
 ```
 
 The only dependency is `cryptography`.
